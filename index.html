@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Finest 💖</title>
+  <meta name="description" content="A romantic birthday surprise for Finest." />
+  <style>
+    :root{
+      --bg1:#fff6fb;
+      --bg2:#fff3f6;
+      --accent:#ff6b91;
+      --accent-2:#ff9cc0;
+      --muted:#7b6f78;
+      --card:#ffffffcc;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #fff0f4 0%, transparent 10%),
+                  radial-gradient(1000px 500px at 90% 90%, #fbefff 0%, transparent 12%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#3b2e35;
+      overflow:hidden;
+      padding:32px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .card{
+      width:min(960px, 96vw);
+      background:var(--card);
+      border-radius:20px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(45,20,40,0.12);
+      position:relative;
+      overflow:visible;
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+    .row{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+    .left{flex:1; min-width:220px}
+    .right{width:160px; display:flex; align-items:center; justify-content:center; position:relative}
+    h1{
+      font-size:clamp(28px,4.6vw,48px);
+      margin:0 0 8px 0;
+      line-height:1.02;
+      color:var(--accent);
+      letter-spacing:-0.02em;
+    }
+    h1 .name{color:#ff3f6c;}
+    p.lead{
+      margin:8px 0 18px 0;
+      color:var(--muted);
+      font-size:clamp(14px,2.1vw,18px);
+    }
+    .buttons{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      padding:10px 16px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(130,70,90,0.08);
+      transition:transform .14s ease, box-shadow .14s ease;
+      display:inline-flex; gap:8px; align-items:center;
+    }
+    .btn:active{transform:translateY(1px) scale(.995)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white}
+    .btn-ghost{background:transparent; border:2px solid rgba(255,110,140,0.12); color:var(--accent)}
+    .btn-music{background:#fff; border:1px solid rgba(0,0,0,0.04); color:var(--accent);}
+    .avatar{
+      width:140px; height:140px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#fff0f3,#fff7f8);
+      box-shadow:0 10px 30px rgba(200,100,140,0.08);
+      border:1px solid rgba(255,255,255,0.7);
+      font-size:52px;
+      position:relative;
+    }
+    .note{margin-top:14px;font-size:13px;color:#6b5760;}
+    footer.small{margin-top:18px;font-size:12px;color:#a08593;text-align:center}
+    .floating{position:absolute;left:50%;transform:translateX(-50%);top:-36px;display:flex;gap:14px;pointer-events:none;}
+    .floating .emoji{font-size:28px;animation:floaty 4.5s ease-in-out infinite}
+    .floating .emoji:nth-child(2){animation-duration:5s}
+    .floating .emoji:nth-child(3){animation-duration:4s}
+    @keyframes floaty{
+      0%{transform:translateY(0) rotate(0) scale(.95)}
+      50%{transform:translateY(-18px) rotate(8deg) scale(1.06)}
+      100%{transform:translateY(0) rotate(0) scale(.95)}
+    }
+    .blob{position:absolute;border-radius:40%;filter:blur(36px) opacity(.9);z-index:0}
+    .blob.b1{width:420px;height:300px;left:-120px;top:-120px;background:linear-gradient(120deg,#ffe7f3 0%, #ffdff0 100%);opacity:.6}
+    .blob.b2{width:360px;height:260px;right:-80px;bottom:-100px;background:linear-gradient(120deg,#fff0f8 0%, #ffeef6 100%);opacity:.55}
+    canvas#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:9999}
+    .hearts{position:absolute;right:-8px;top:-8px;display:flex;gap:8px;flex-direction:column}
+    .hearts .h{font-size:14px;animation:pop 1.6s ease-in-out infinite}
+    .hearts .h:nth-child(2){animation-delay:.3s}
+    .hearts .h:nth-child(3){animation-delay:.6s}
+    @keyframes pop{
+      0%{transform:translateY(0) scale(.8);opacity:0}
+      35%{transform:translateY(-20px) scale(1.1);opacity:1}
+      100%{transform:translateY(-36px) scale(.9);opacity:0}
+    }
+    @media (max-width:700px){
+      .row{flex-direction:column-reverse;align-items:center}
+      .right{width:120px}
+      .avatar{width:120px;height:120px;font-size:44px}
+    }
+
+    /* reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce){
+      .floating .emoji, .hearts .h { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden></canvas>
+
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="floating" aria-hidden>
+      <div class="emoji">🎉</div>
+      <div class="emoji">💖</div>
+      <div class="emoji">🌸</div>
+      <div class="emoji">🍰</div>
+      <div class="emoji">✨</div>
+    </div>
+
+    <div class="blob b1" aria-hidden></div>
+    <div class="blob b2" aria-hidden></div>
+
+    <div class="row">
+      <div class="left">
+        <h1 id="title">Happy Birthday, <span class="name">Finest</span>! 💕</h1>
+        <p class="lead">
+          You are my calm and my chaos, my reason to smile and my favorite distraction.
+          Every moment with you feels like poetry written by the stars.
+          On your special day, I just want you to know — you are my forever wish come true. 💖
+        </p>
+
+        <div class="buttons" role="group" aria-label="actions">
+          <button id="surpriseBtn" class="btn btn-primary" aria-live="polite">Open your surprise 🎁</button>
+          <button id="wishBtn" class="btn btn-ghost">Make a wish ✨</button>
+          <button id="musicBtn" class="btn btn-music" aria-pressed="false">Play melody 🎵</button>
+        </div>
+
+        <div class="note" id="personalNote">From: <strong>Your Boo 💋</strong></div>
+        <footer class="small">Built with love, for my dearest Finest. ❤️</footer>
+      </div>
+
+      <div class="right" aria-hidden>
+        <div class="avatar" title="For you">🥰</div>
+        <div class="hearts" aria-hidden>
+          <div class="h">❤️</div>
+          <div class="h">💞</div>
+          <div class="h">💗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /******** Confetti (no libs) ********/
+    (function(){
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = innerWidth;
+      let H = canvas.height = innerHeight;
+      window.addEventListener('resize', ()=> { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+      function Particle(x,y,dx,dy,s,color,rot,spin){
+        this.x=x; this.y=y; this.dx=dx; this.dy=dy; this.s=s; this.color=color; this.rot=rot; this.spin=spin;
+        this.update = function(t){
+          this.x += this.dx;
+          this.y += this.dy;
+          this.dy += 0.02;
+          this.rot += this.spin;
+        };
+        this.draw = function(){
+          ctx.save();
+          ctx.translate(this.x,this.y);
+          ctx.rotate(this.rot);
+          ctx.fillStyle = this.color;
+          ctx.fillRect(-this.s/2, -this.s/2, this.s, this.s*0.62);
+          ctx.restore();
+        };
+      }
+
+      let items = [];
+      function burst(x,y,count=110){
+        const colors = ['#ff6b91','#ffd1e0','#ffb3c7','#ffc36b','#ffe48b','#ffd6f0'];
+        for(let i=0;i<count;i++){
+          const a = Math.random()*Math.PI*2;
+          const v = 2 + Math.random()*7;
+          const dx = Math.cos(a)*v;
+          const dy = Math.sin(a)*v * -1.25;
+          const s = 6 + Math.random()*14;
+          items.push(new Particle(x + (Math.random()-0.5)*40, y + (Math.random()-0.5)*20, dx, dy, s, colors[Math.floor(Math.random()*colors.length)], Math.random()*6, (Math.random()-0.5)*0.18));
+        }
+        setTimeout(()=>{ items = items.slice(-600); }, 7000);
+      }
+
+      (function loop(t){
+        requestAnimationFrame(loop);
+        ctx.clearRect(0,0,W,H);
+        for(let i=0;i<items.length;i++){ items[i].update(t); items[i].draw(); }
+        items = items.filter(p => p.y < H + 60);
+      })();
+
+      window.launchConfetti = function(){ burst(W/2, H/3, 140); setTimeout(()=>burst(W*0.3, H*0.2, 60), 250); setTimeout(()=>burst(W*0.7, H*0.2, 60), 350); };
+    })();
+
+    /******** Birthday melody via WebAudio ********/
+    (function(){
+      // Note frequencies (Hz) used for melody (key of C)
+      const NOTES = {
+        'C5': 523.25,
+        'D5': 587.33,
+        'E5': 659.25,
+        'F5': 698.46,
+        'G5': 783.99,
+        'A5': 880.00,
+        'Bb5': 932.33,
+        'C6': 1046.50
+      };
+
+      // "Happy Birthday" melody (approx timings in seconds)
+      // Structure: phrases roughly map to "Happy birthday to you / Happy birthday to you / Happy birthday dear X / Happy birthday to you"
+      const MELODY = [
+        {n:'C5', t:0.28}, {n:'C5', t:0.14}, {n:'D5', t:0.42}, {n:'C5', t:0.42}, {n:'F5', t:0.42}, {n:'E5', t:0.9},
+        {n:'C5', t:0.28}, {n:'C5', t:0.14}, {n:'D5', t:0.42}, {n:'C5', t:0.42}, {n:'G5', t:0.42}, {n:'F5', t:0.9},
+        {n:'C5', t:0.28}, {n:'C5', t:0.14}, {n:'C6', t:0.6}, {n:'A5', t:0.42}, {n:'F5', t:0.42}, {n:'E5', t:0.42}, {n:'D5', t:0.9},
+        {n:'Bb5', t:0.28}, {n:'Bb5', t:0.14}, {n:'A5', t:0.42}, {n:'F5', t:0.42}, {n:'G5', t:0.42}, {n:'F5', t:1.0}
+      ];
+
+      let audioCtx = null;
+      let playing = false;
+
+      function playBirthday(){
+        if(playing) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        playing = true;
+        const master = audioCtx.createGain(); master.gain.value = 0.12; master.connect(audioCtx.destination);
+        let current = audioCtx.currentTime + 0.06;
+
+        MELODY.forEach(note=>{
+          const freq = NOTES[note.n];
+          if(!freq) { current += note.t; return; }
+          const osc = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          osc.connect(env); env.connect(master);
+          // simple attack-decay envelope
+          env.gain.setValueAtTime(0.0001, current);
+          env.gain.exponentialRampToValueAtTime(1.0, current + 0.01);
+          env.gain.exponentialRampToValueAtTime(0.001, current + note.t - 0.02);
+          osc.start(current);
+          osc.stop(current + note.t + 0.03);
+          current += note.t;
+        });
+
+        // cleanup
+        const total = MELODY.reduce((s,x)=>s+x.t,0);
+        setTimeout(()=>{ playing = false; try{ audioCtx.close(); }catch(e){} }, (total + 0.4)*1000);
+      }
+
+      // hook up button
+      const musicBtn = document.getElementById('musicBtn');
+      musicBtn.addEventListener('click', ()=>{
+        playBirthday();
+        musicBtn.setAttribute('aria-pressed','true');
+        musicBtn.textContent = 'Playing 🎵';
+        setTimeout(()=>{ musicBtn.setAttribute('aria-pressed','false'); musicBtn.textContent = 'Play melody 🎵'; }, 3600);
+      });
+    })();
+
+    /******** Buttons interactions (confetti + message) ********/
+    (function(){
+      const surprise = document.getElementById('surpriseBtn');
+      const wish = document.getElementById('wishBtn');
+
+      surprise.addEventListener('click', ()=>{
+        if(window.launchConfetti) window.launchConfetti();
+        const card = document.querySelector('.card');
+        card.animate([{transform:'scale(1)'},{transform:'scale(1.024)'},{transform:'scale(1)'}], {duration:600, easing:'cubic-bezier(.2,.9,.2,1)'});
+        tinyHearts();
+      });
+
+      wish.addEventListener('click', ()=>{
+        const overlay = document.createElement('div');
+        overlay.style.position='fixed';
+        overlay.style.inset='0';
+        overlay.style.background='linear-gradient(180deg, rgba(255,240,245,0.08), rgba(250,240,255,0.16))';
+        overlay.style.backdropFilter='blur(6px) saturate(120%)';
+        overlay.style.zIndex=9998;
+        overlay.style.display='flex';
+        overlay.style.alignItems='center';
+        overlay.style.justifyContent='center';
+        overlay.innerHTML = '<div style="background:linear-gradient(90deg,#fff,#fff); padding:22px 26px; border-radius:14px; box-shadow:0 10px 30px rgba(80,20,60,0.08); font-weight:700; color:#ff4d7a; font-size:18px;">Wish made — I love you ❤️</div>';
+        document.body.appendChild(overlay);
+        setTimeout(()=>overlay.remove(), 2200);
+        if(window.launchConfetti) setTimeout(()=>window.launchConfetti(), 300);
+      });
+
+      function tinyHearts(){
+        const container = document.querySelector('.right');
+        if(!container) return;
+        for(let i=0;i<14;i++){
+          const el = document.createElement('div');
+          el.textContent = ['💗','💘','💞','❤️'][Math.floor(Math.random()*4)];
+          el.style.position='absolute';
+          el.style.right = (20 + Math.random()*60) + 'px';
+          el.style.top = (20 + Math.random()*20) + 'px';
+          el.style.fontSize = (10 + Math.random()*18) + 'px';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(0) scale(0.6)';
+          el.style.pointerEvents='none';
+          container.appendChild(el);
+          const dur = 900 + Math.random()*900;
+          requestAnimationFrame(()=>{ el.animate([{transform:'translateY(0) scale(0.6)', opacity:0},{transform:'translateY(-60px) scale(1.08)', opacity:1},{transform:'translateY(-120px) scale(0.9)', opacity:0}], {duration:dur, easing:'cubic-bezier(.2,.8,.2,1)'}); });
+          setTimeout(()=>el.remove(), dur + 80);
+        }
+      }
+    })();
+
+    /******** Personalization (already set) ********/
+    (function(){
+      const PERSON_NAME = 'Finest';
+      const MESSAGE = 'You are my calm and my chaos, my reason to smile and my favorite distraction. Every moment with you feels like poetry written by the stars. On your special day, I just want you to know — you are my forever wish come true. 💖';
+      const FROM = 'Your Secrete Crush 💋';
+      document.addEventListener('DOMContentLoaded', ()=>{
+        document.querySelector('.name').textContent = PERSON_NAME;
+        document.querySelector('.lead').textContent = MESSAGE;
+        document.getElementById('personalNote').innerHTML = 'From: <strong>' + FROM + '</strong>';
+      });
+    })();
+  </script>
+</body>
+</html>
